@@ -1,0 +1,182 @@
+{
+  "name": "testagent",
+  "displayName": "TestAgent - AI-Powered Test Generation",
+  "description": "Intelligent test case generation powered by LLM. Generate, manage, and inject test cases with knowledge graph visualization.",
+  "version": "0.1.0",
+  "publisher": "NJU-YeShang",
+  "author": {
+    "name": "Ye Shang",
+    "email": "yeshang@smail.nju.edu.cn"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yeren66/TestAgentPlugin"
+  },
+  "bugs": {
+    "url": "https://github.com/yeren66/TestAgentPlugin/issues"
+  },
+  "homepage": "https://github.com/yeren66/TestAgentPlugin#readme",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Testing",
+    "Machine Learning",
+    "Visualization"
+  ],
+  "keywords": [
+    "test",
+    "testing",
+    "test-generation",
+    "ai",
+    "llm",
+    "knowledge-graph",
+    "java",
+    "unit-test",
+    "code-analysis"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "testagent",
+          "title": "TestAgent",
+          "icon": "./resources/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "testagent": [
+        {
+          "id": "testagent.sidebar",
+          "name": "TestAgent Sidebar",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "testagent.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "testagent.showGraph",
+        "title": "Show Knowledge Graph"
+      },
+      {
+        "command": "testagent.configure",
+        "title": "Configure Settings"
+      },
+      {
+        "command": "testagent.generateGraph",
+        "title": "Generate Knowledge Graph"
+      },
+      {
+        "command": "testagent.getTestableMethods",
+        "title": "Fetch Testable Methods"
+      },
+      {
+        "command": "testagent.showMethodCallGraph",
+        "title": "Show Method Call Graph"
+      },
+      {
+        "command": "testagent.generateTestCases",
+        "title": "Generate Test Cases"
+      },
+      {
+        "command": "testagent.jumpToTestableMethod",
+        "title": "Jump to Testable Method"
+      },
+      {
+        "command": "testagent.locateInSidebar",
+        "title": "Locate in Testable Methods"
+      },
+      {
+        "command": "testagent.showInKnowledgeGraph",
+        "title": "Show in Knowledge Graph"
+      },
+      {
+        "command": "testagent.refreshTestableMethods",
+        "title": "Refresh Testable Methods"
+      },
+      {
+        "command": "testagent.injectTestCase",
+        "title": "Inject Test Case"
+      },
+      {
+        "command": "testagent.injectAllTestCases",
+        "title": "Inject All Test Cases"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "testagent.generateTestCases",
+          "when": "view == testagent.sidebar && viewItem == methodNode",
+          "group": "navigation"
+        },
+        {
+          "command": "testagent.jumpToTestableMethod",
+          "when": "view == testagent.sidebar && viewItem == methodNode",
+          "group": "navigation"
+        },
+        {
+          "command": "testagent.showInKnowledgeGraph",
+          "when": "view == testagent.sidebar && viewItem == methodNode",
+          "group": "navigation"
+        },
+        {
+          "command": "testagent.refreshTestableMethods",
+          "when": "view == testagent.sidebar && viewItem == testableMethodsRoot",
+          "group": "navigation"
+        },
+        {
+          "command": "testagent.injectTestCase",
+          "when": "view == testagent.sidebar && viewItem == methodNode",
+          "group": "navigation"
+        },
+        {
+          "command": "testagent.injectAllTestCases",
+          "when": "view == testagent.sidebar && viewItem == testableMethodsRoot",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "testagent.locateInSidebar",
+          "when": "editorLangId == javascript || editorLangId == typescript || editorLangId == java",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "dependencies": {
+    "axios": "^1.10.0",
+    "neo4j-driver": "^5.15.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.99.0",
+    "@typescript-eslint/eslint-plugin": "^8.28.0",
+    "@typescript-eslint/parser": "^8.28.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "eslint": "^9.23.0",
+    "typescript": "^5.8.2"
+  }
+}

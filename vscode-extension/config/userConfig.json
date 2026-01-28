@@ -1,0 +1,17 @@
+{
+  "neo4j": {
+    "serverUrl": "bolt://localhost:7687",
+    "serverUser": "neo4j",
+    "serverPassword": "your-neo4j-password"
+  },
+  "testAgent": {
+    "recursionLimit": 50,
+    "openaiApiBase": "https://api.openai.com/v1",
+    "openaiApiKey": "your-openai-api-key",
+    "enableNativeFunctionCall": false,
+    "limitRetrieveTestCase": false,
+    "ckgConstructionJarPath": "/path/to/CKGConstruction-1.0-SNAPSHOT.jar",
+    "testGenerationApiUrl": "http://localhost:8000/generate_test_case_stream",
+    "testGenerationLimit": 50
+  }
+}
